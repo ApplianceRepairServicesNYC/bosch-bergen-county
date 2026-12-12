@@ -1677,8 +1677,8 @@
             <div class="footer-bottom-content">
                 <div class="footer-bottom-links">
                     <a href="#" class="scroll-top">Home</a>
-                    <a href="#sa-service-areas" class="scroll-link">Service Areas</a>
-                    <a href="#cf-schedule-container" class="scroll-link">Schedule Service</a>
+                    <a href="#sa-service-areas" class="scroll-link" id="footerServiceAreas">Service Areas</a>
+                    <a href="#cf-schedule-container" class="scroll-link" id="footerScheduleService">Schedule Service</a>
                     <a href="#" class="modal-trigger" data-modal="privacyModal">Privacy Policy</a>
                     <a href="#" class="modal-trigger" data-modal="termsModal">Terms of Service</a>
                     <a href="#" class="modal-trigger" data-modal="epaModal">Factory Certified</a>
@@ -1905,6 +1905,47 @@
                     closeDropdown();
                 });
             });
+
+            // Footer Service Areas link - scroll and open dropdown
+            var footerServiceAreas = document.getElementById('footerServiceAreas');
+            if (footerServiceAreas) {
+                footerServiceAreas.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var targetElement = document.getElementById('sa-service-areas');
+                    if (targetElement) {
+                        var headerOffset = 100;
+                        var elementPosition = targetElement.getBoundingClientRect().top;
+                        var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                        setTimeout(function() {
+                            if (saDropdownContent) {
+                                saDropdownContent.style.maxHeight = 'none';
+                                saDropdownContent.style.overflow = 'visible';
+                            }
+                        }, 500);
+                    }
+                });
+            }
+
+            // Footer Schedule Service link - scroll and open form
+            var footerScheduleService = document.getElementById('footerScheduleService');
+            if (footerScheduleService) {
+                footerScheduleService.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var targetElement = document.getElementById('cf-schedule-container');
+                    if (targetElement) {
+                        var headerOffset = 100;
+                        var elementPosition = targetElement.getBoundingClientRect().top;
+                        var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                        setTimeout(function() {
+                            if (cfContactFormSection) {
+                                cfContactFormSection.classList.add('active');
+                            }
+                        }, 500);
+                    }
+                });
+            }
             
             // Scroll to top for Home links
             document.querySelectorAll('.scroll-top').forEach(function(link) {
